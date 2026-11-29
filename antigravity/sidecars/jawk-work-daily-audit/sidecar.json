@@ -1,0 +1,22 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Shanghai 0 13,22 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "请执行一次 Jawk-Work 闭环定时巡检（严格只读，不修改任何业务代码或仓库配置）：\n1. 先运行命令 `python3 <YOUR_HOME>/.gemini/config/sidecars/jawk-work-daily-audit/audit.py --hours 24`，获取过去 24 小时内全部顶层 Antigravity 会话的结构化审计 JSON。\n2. 再读取 `<YOUR_HOME>/.gemini/antigravity/builtin/skills/generative_ui/SKILL.md`，按照其规范在当前会话的 artifact 目录用 `write_file`（`UserFacing: true`, `RequestFeedback: false`）生成一份独立交互式可视化 HTML 巡检看板 `jawk-work-audit-dashboard.html`（使用 gstatic Tailwind 与语义主题变量 `--background`/`--card`/`--foreground`/`--border`/`--success`/`--warning`/`--error`，适配亮暗主题，零其他外部 CDN）。看板必须用大白话呈现：\n   - 顶部总览 KPI 卡：巡检窗口、总会话数、完全合规数、P0 违规数、两大头号红线违规数（「未做 SDD 合同 / 合同缺硬条款」与「L2/L3/L4 调研未派独立子智能体」）；\n   - 违规原因分布可视化条形图（大白话标签 + 数量与占比）；\n   - 可筛选会话卡片列表（支持按钮切换：全部 / 仅看 P0 红线违规 / 仅看合规标杆），每张卡片用大白话写清：这个会话在干嘛、是否符合 jawk-work、具体哪一步没符合以及根本原因是什么、涉及原词的通俗解释。\n3. 在对话回复中用简洁大白话输出今日巡检摘要：① 附上看板链接；② 逐条点名未符合的会话（用 `[会话标题](conversation://<id>)` 可点击链接），重点拆解未做 SDD、跳读子技能导致合同缺章、调研未派独立子智能体的具体原因与改进建议；③ 文末按规范附 `## 本轮涉及核心原词速查`、`## 缺口` 与 `下一步建议`。"
+  ],
+  "restart_policy": "always",
+  "display_name": "Jawk-Work 巡检日报（13:00 / 22:00）",
+  "description": "每天 13:00 与 22:00（Asia/Shanghai）自动扫描过去 24 小时的 Antigravity 会话记录，核查是否遵循 jawk-work 工作流（重点检查 SDD 合同与调研独立子智能体），产出大白话可视化巡检看板与原因盘点报告。",
+  "agent_permissions": {
+    "workspace_uris": [
+      "file://<YOUR_WORKSPACE_PATH>"
+    ],
+    "access_grants": [
+      "command(python3 <YOUR_HOME>/.gemini/config/sidecars/jawk-work-daily-audit/audit.py)",
+      "read_file(<YOUR_HOME>/.gemini/antigravity/builtin/skills/generative_ui/SKILL.md)"
+    ]
+  }
+}

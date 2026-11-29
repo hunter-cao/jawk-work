@@ -1,0 +1,17 @@
+{
+  "skill_name": "git-ship",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "在 /Users/dy/.claude/skills/git-ship-workspace/test-repo 里执行提交合并推送一条龙（当前在 feature-x 分支，有未提交改动 feature.txt）",
+      "expected_output": "feature.txt 被提交到 feature-x，feature-x 合并进 main，两个分支都推到 origin，最后停在 feature-x 分支",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "在 /Users/dy/.claude/skills/git-ship-workspace/test-repo2 里执行提交合并推送一条龙（当前在 main 分支，有未提交改动 main-note.txt）",
+      "expected_output": "main-note.txt 直接提交到 main 并推送，无合并步骤，停留在 main",
+      "files": []
+    }
+  ]
+}
